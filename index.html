@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emma &amp; Andy — 2nd January 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alice&family=Parisienne&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory: #F5F4DF;
+    --green-deep: #507E62;
+    --green-mid: #6292C0;
+    --sage: #EFE5B2;
+    --gold: #F8D849;
+    --rose: #6292C0;
+    --ink: #1C1C1C;
+    --purple: #507E62;
+    --maroon: #452324;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background-color:var(--ivory);
+    background-image:url("images/background-texture.png");
+    background-repeat:repeat;
+    background-size:900px auto;
+    background-blend-mode:multiply;
+    color:var(--ink);
+    font-family:'Alice', serif;
+    font-weight:300;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Alice', serif;
+    font-weight:500;
+    color:var(--green-deep);
+  }
+  a{color:inherit;}
+  .eyebrow{
+    font-family:'Alice', serif;
+    letter-spacing:0.16em;
+    font-variant:small-caps;
+    font-size:0.95rem;
+    color:var(--green-deep);
+    font-weight:500;
+  }
+
+  /* Nav */
+  nav{
+    position:sticky; top:0; z-index:50;
+    display:flex; justify-content:center; gap:clamp(1rem,3vw,2.4rem);
+    background:#FAF7EF;
+    padding:1.1rem 1rem;
+    border-bottom:1px solid rgba(69,35,36,0.12);
+    flex-wrap:wrap;
+  }
+  nav a{
+    font-size:0.78rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    text-decoration:none;
+    color:var(--green-mid);
+    transition:color 0.25s;
+  }
+  nav a:hover, nav a:focus-visible{color:var(--green-deep);}
+
+  /* Hero */
+  .hero{
+    min-height:80vh;
+    display:flex; flex-direction:column; align-items:center; justify-content:flex-start;
+    text-align:center;
+    position:relative;
+    padding:7rem 1.5rem 3rem;
+    background-color:var(--ivory);
+    background-image:
+      radial-gradient(ellipse at 50% 0%, rgba(76,99,80,0.10), transparent 60%),
+      url("images/background-texture.png");
+    background-repeat:no-repeat, repeat;
+    background-size:cover, 900px auto;
+    background-blend-mode:normal, multiply;
+  }
+  .hero .sprig{ width:min(560px,86vw); height:auto; margin-bottom:1.2rem; opacity:0.9;}
+  .botanical-corner{
+    position:absolute;
+    pointer-events:none;
+    z-index:2;
+  }
+  .botanical-corner.hero-tl{
+    top:0; left:0;
+    width:min(400px,80vw);
+  }
+  .botanical-corner.hero-tr{
+    top:0; right:0;
+    width:min(400px,80vw);
+    transform:scaleX(-1);
+  }
+  .botanical-corner.hero-bl{
+    bottom:0; left:0; transform:scaleY(-1);
+    width:min(400px,80vw);
+  }
+  .botanical-corner.hero-br{
+    bottom:0; right:0; transform:scale(-1,-1);
+    width:min(400px,80vw);
+  }
+  footer{ position:relative; }
+  .botanical-corner.footer-bl{
+    bottom:0; left:0;
+    width:min(275px,65vw);
+    transform:scaleY(-1);
+  }
+  .botanical-corner.footer-br{
+    bottom:0; right:0;
+    width:min(275px,65vw);
+    transform:scale(-1,-1);
+  }
+  @media (max-width:600px){
+    .botanical-corner.hero-tl,
+    .botanical-corner.hero-tr,
+    .botanical-corner.hero-bl,
+    .botanical-corner.hero-br{
+      width:min(160px,42vw);
+    }
+    .botanical-corner.footer-bl,
+    .botanical-corner.footer-br{
+      width:min(110px,30vw);
+    }
+    .hero{ padding-top:2.8rem; }
+  }
+  .hero-photo-frame{
+    width:min(360px,70vw);
+    aspect-ratio:3/2;
+    border-radius:2px;
+    margin-bottom:1.6rem;
+    padding:5px;
+    background: repeating-conic-gradient(from 0deg,
+      #507E62 0deg 38deg,
+      #1C1C1C 38deg 42deg,
+      #6292C0 42deg 54deg,
+      #F8D849 54deg 60deg
+    );
+  }
+  .hero-photo{
+    width:100%;
+    height:100%;
+    border-radius:1px;
+    background-color:var(--ivory);
+    background-image:
+      linear-gradient(rgba(69,35,36,0.06), rgba(69,35,36,0.06)),
+      repeating-linear-gradient(45deg, rgba(69,35,36,0.05) 0 12px, transparent 12px 24px);
+    border:1px dashed rgba(69,35,36,0.4);
+    display:flex; align-items:center; justify-content:center;
+    text-align:center;
+    color:var(--green-mid);
+    font-size:0.75rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    overflow:hidden;
+  }
+  .hero-photo img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .hero .names{
+    font-family:'Parisienne', cursive;
+    font-size:clamp(3.2rem, 9vw, 6.2rem);
+    line-height:1.05;
+    letter-spacing:0.01em;
+    font-weight:400;
+  }
+  .hero .amp{
+    color:var(--rose); display:block; font-size:0.55em; margin:0.1em 0;
+  }
+  .hero .date-line{
+    margin-top:1.4rem;
+    font-family:'Alice', serif;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    font-size:0.85rem;
+    color:var(--green-mid);
+  }
+  .hero .venue-line{
+    margin-top:0.4rem;
+    font-size:1.05rem;
+    color:var(--ink);
+    opacity:0.75;
+    font-variant:small-caps;
+    letter-spacing:0.04em;
+  }
+  .scroll-cue{
+    display:block;
+    margin-top:2rem;
+    font-size:0.68rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--green-mid);
+    opacity:0.6;
+  }
+
+  /* Divider */
+  .divider{
+    display:flex; justify-content:center; padding:0 1rem; margin: 0.5rem 0;
+  }
+  .divider svg{width:min(420px,70vw); height:auto;}
+  .divider-tartan{
+    width:min(420px,70vw);
+    height:8px;
+    border-radius:1px;
+  }
+
+  section{
+    max-width:760px;
+    margin:0 auto;
+    padding:5.5rem 1.5rem;
+    position:relative;
+  }
+  .section-border{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    width:16px;
+    height:auto;
+    pointer-events:none;
+  }
+  .section-border.left{ left:calc(50% - 50vw + 16px); }
+  .section-border.right{ right:calc(50% - 50vw + 16px); }
+  @media (max-width:700px){
+    .section-border{ display:none; }
+  }
+  .section-head{ text-align:center; margin-bottom:2.6rem; }
+  .section-head h2{ font-size:clamp(2rem,4.4vw,2.7rem); margin-top:0.5rem;}
+
+  /* Story */
+  /* Who's Who */
+  .whoswho-row{
+    display:flex; flex-wrap:wrap; justify-content:center; gap:1.1rem;
+    margin-top:1.6rem;
+  }
+  .whoswho-row:first-of-type{ margin-top:0; }
+  .person-card{
+    width:140px;
+    height:179px;
+    perspective:1000px;
+  }
+  .person-card-inner{
+    position:relative;
+    width:100%; height:100%;
+    transition:transform 0.6s;
+    transform-style:preserve-3d;
+  }
+  .person-card:hover .person-card-inner{ transform:rotateY(180deg); }
+  .person-card-front, .person-card-back{
+    position:absolute; inset:0;
+    backface-visibility:hidden;
+    background:#FAF7EF;
+    border-left:2px solid var(--green-mid);
+    border-radius:2px;
+    padding:0.8rem 0.7rem;
+    display:flex; flex-direction:column; align-items:center;
+  }
+  .person-card-front{
+    justify-content:space-between;
+  }
+  .person-name{
+    font-family:'Alice'; font-weight:500; font-size:0.85rem; color:var(--green-deep);
+    text-align:center; line-height:1.2;
+  }
+  .person-photo{
+    width:74px; height:100px; border-radius:50%;
+    background:
+      linear-gradient(rgba(69,35,36,0.06), rgba(69,35,36,0.06)),
+      repeating-linear-gradient(45deg, rgba(69,35,36,0.05) 0 8px, transparent 8px 16px);
+    border:1px dashed rgba(69,35,36,0.4);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--green-mid);
+    font-size:0.55rem;
+    letter-spacing:0.04em;
+    text-align:center;
+    overflow:hidden;
+    flex-shrink:0;
+  }
+  .person-photo img{ width:100%; height:100%; object-fit:cover; }
+  .person-card.lead .person-card-front,
+  .person-card.lead .person-card-back{
+    border-left-color:var(--maroon);
+  }
+  .person-role{
+    font-family:'Alice'; font-size:0.62rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink);
+    text-align:center;
+  }
+  .person-card-back{
+    transform:rotateY(180deg);
+    justify-content:center;
+    gap:0.6rem;
+  }
+  .person-connection{
+    font-size:0.58rem;
+    font-style:italic;
+    color:var(--green-mid);
+    text-align:center;
+    opacity:0.8;
+    margin-bottom:0.1rem;
+  }
+  .person-stat{ text-align:center; }
+  .person-stat .stat-label{
+    display:block;
+    font-size:0.58rem; letter-spacing:0.08em; text-transform:uppercase;
+    margin-bottom:0.15rem;
+  }
+  .person-stat.strength .stat-label{ color:var(--green-deep); }
+  .person-stat.weakness .stat-label{ color:var(--maroon); }
+  .person-stat .stat-value{
+    font-size:0.72rem; color:var(--ink); line-height:1.3;
+  }
+
+  /* Details cards */
+  .details-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:2rem;
+  }
+  @media (max-width:640px){ .details-grid{ grid-template-columns:1fr; } }
+  .detail-card{
+    background:#FAF7EF;
+    border-radius:2px;
+    padding:2rem 1.7rem;
+    position:relative;
+    border-left:3px solid var(--green-deep);
+  }
+  .detail-card h3{ font-size:1.35rem; margin-bottom:0.6rem;}
+  .detail-card .time{ font-family:'Alice'; letter-spacing:0.08em; color:var(--green-mid); font-size:0.85rem; text-transform:uppercase; display:block; margin-bottom:0.4rem;}
+  .detail-card p{ font-size:0.95rem; color:#3a382f; }
+  .detail-card a.map-link{
+    display:inline-block; margin-top:0.8rem; font-size:0.82rem; text-decoration:underline; color:var(--green-deep);
+  }
+  .venue-photo{
+    width:100%;
+    aspect-ratio:4/3;
+    border-radius:2px;
+    margin-bottom:1.1rem;
+    background:
+      linear-gradient(rgba(69,35,36,0.06), rgba(69,35,36,0.06)),
+      repeating-linear-gradient(45deg, rgba(69,35,36,0.05) 0 12px, transparent 12px 24px);
+    border:1px dashed rgba(69,35,36,0.35);
+    display:flex; align-items:center; justify-content:center;
+    text-align:center;
+    color:var(--green-mid);
+    font-size:0.78rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    overflow:hidden;
+  }
+  .venue-photo img{
+    width:100%; height:100%; object-fit:cover; display:block;
+  }
+
+  /* Schedule */
+  .timeline{ position:relative; padding-left:1.6rem; }
+  .timeline::before{
+    content:''; position:absolute; left:4px; top:0.4rem; bottom:0.4rem; width:1px; background:var(--green-deep);
+  }
+  .t-item{ position:relative; padding-bottom:1.8rem; }
+  .t-item:last-child{ padding-bottom:0; }
+  .t-item::before{
+    content:''; position:absolute; left:-1.6rem; top:0.35rem; width:9px; height:9px; border-radius:50%;
+    background:var(--ivory); border:2px solid var(--green-deep);
+  }
+  .t-item .t-time{ font-family:'Alice'; font-size:0.82rem; letter-spacing:0.1em; color:var(--green-mid); text-transform:uppercase;}
+  .t-item h4{ font-family:'Alice'; font-weight:500; font-size:1.2rem; color:var(--ink); margin-top:0.15rem;}
+  .t-item p{ font-size:0.92rem; color:#4a4838; margin-top:0.15rem;}
+
+  /* Travel */
+  .travel-grid{ display:grid; gap:1.6rem; }
+  .travel-item h4{ font-size:1.05rem; color:var(--green-deep); margin-bottom:0.3rem; font-family:'Alice'; font-weight:500;}
+  .travel-item p{ font-size:0.94rem; color:#3a382f;}
+  .stay-grid{
+    display:flex; flex-wrap:wrap; justify-content:center; gap:0.7rem; margin-top:0.6rem;
+  }
+  .stay-card{ flex:1 1 130px; max-width:145px; }
+  @media (max-width:640px){ .stay-card{ flex:1 1 42%; max-width:none; } }
+  .stay-card{
+    background:#FAF7EF;
+    border-left:2px solid var(--green-mid);
+    padding:0.75rem 0.85rem;
+    border-radius:2px;
+  }
+  .stay-card h5{
+    font-family:'Alice'; font-weight:500; font-size:0.85rem; color:var(--green-deep); margin-bottom:0.3rem; line-height:1.25;
+  }
+  .stay-card .distance{
+    font-family:'Alice'; font-size:0.62rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--green-mid);
+    display:block; margin-bottom:0.3rem;
+  }
+  .stay-card a{
+    font-size:0.7rem; text-decoration:underline; color:var(--green-deep); font-weight:400;
+  }
+  .stay-featured{
+    background:#FAF7EF;
+    border-left:3px solid var(--maroon);
+    border-radius:2px;
+    padding:1.3rem 1.6rem;
+    margin-top:1.6rem;
+    margin-bottom:0.8rem;
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:1rem;
+    flex-wrap:wrap;
+  }
+  .stay-featured .stay-featured-info{ display:flex; flex-direction:column; }
+  .stay-featured .distance{
+    font-family:'Alice'; font-size:0.68rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--green-mid);
+    margin-bottom:0.3rem;
+  }
+  .stay-featured h5{
+    font-family:'Alice'; font-weight:500; font-size:1.3rem; color:var(--green-deep);
+  }
+  .stay-featured a{
+    font-size:0.82rem; text-decoration:underline; color:var(--green-deep);
+    white-space:nowrap;
+  }
+  .map-block{
+    margin:0 auto 2.4rem;
+  }
+  .map-photo{
+    width:100%;
+    aspect-ratio:16/9;
+    border-radius:2px;
+    background:
+      linear-gradient(rgba(69,35,36,0.06), rgba(69,35,36,0.06)),
+      repeating-linear-gradient(45deg, rgba(69,35,36,0.05) 0 12px, transparent 12px 24px);
+    border:1px dashed rgba(69,35,36,0.35);
+    display:flex; align-items:center; justify-content:center;
+    text-align:center;
+    color:var(--green-mid);
+    font-size:0.78rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    overflow:hidden;
+  }
+  .map-photo img, .map-photo iframe{ width:100%; height:100%; object-fit:cover; display:block; border:none; }
+  .directions-note{
+    display:flex; align-items:center; justify-content:center; gap:0.6rem;
+    margin-top:1rem;
+    font-size:0.88rem;
+    color:var(--green-mid);
+    text-align:center;
+  }
+  .directions-note .dot{ color:var(--gold); }
+
+  /* RSVP */
+  .rsvp-box{
+    background:var(--purple);
+    color:var(--ivory);
+    border-radius:2px;
+    padding:3rem clamp(1.5rem,5vw,3.5rem);
+    text-align:center;
+  }
+  .rsvp-box .eyebrow{ color:var(--green-mid); }
+  .rsvp-box h2{ color:var(--ivory); }
+  .rsvp-box p{ opacity:0.85; max-width:480px; margin:0.8rem auto 1.8rem; }
+  .rsvp-btn{
+    display:inline-block;
+    background:var(--ivory);
+    color:var(--purple);
+    padding:0.9rem 2.4rem;
+    text-decoration:none;
+    font-family:'Alice'; letter-spacing:0.1em; text-transform:uppercase; font-size:0.82rem;
+    border-radius:2px;
+    transition:background 0.25s;
+  }
+  .rsvp-btn:hover, .rsvp-btn:focus-visible{ background:var(--maroon); color:var(--ivory); }
+  .rsvp-deadline{ margin-top:1.4rem; font-size:0.9rem; letter-spacing:0.05em; opacity:0.7; font-variant:small-caps; }
+
+  /* FAQ */
+  details{
+    border-bottom:1px solid rgba(69,35,36,0.15);
+    padding:1.3rem 0;
+  }
+  summary{
+    cursor:pointer;
+    font-family:'Alice'; font-weight:500; font-size:1.08rem; color:var(--green-deep);
+    list-style:none;
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  summary::-webkit-details-marker{ display:none; }
+  summary::after{ content:'+'; font-size:1.3rem; color:var(--green-deep); transition:transform 0.25s; }
+  details[open] summary::after{ transform:rotate(45deg); }
+  details p{ margin-top:0.8rem; font-size:0.94rem; color:#3a382f; max-width:600px; }
+
+  footer{
+    text-align:center;
+    padding:1.6rem 1.5rem 4rem;
+    color:var(--green-mid);
+  }
+
+  .floating-rsvp{
+    position:fixed;
+    left:0; right:0; bottom:0;
+    z-index:60;
+    background:var(--purple);
+    color:var(--ivory);
+    display:flex; align-items:center; justify-content:center;
+    gap:1rem;
+    padding:0.85rem 1.2rem;
+    box-shadow:0 -4px 16px rgba(69,35,36,0.25);
+  }
+  .floating-rsvp span{
+    font-family:'Alice'; font-size:0.95rem; font-weight:500;
+  }
+  .floating-rsvp a{
+    background:var(--ivory);
+    color:var(--purple);
+    text-decoration:none;
+    padding:0.5rem 1.3rem;
+    font-family:'Alice'; font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase;
+    border-radius:2px;
+    transition:background 0.25s, color 0.25s;
+    white-space:nowrap;
+  }
+  .floating-rsvp a:hover, .floating-rsvp a:focus-visible{
+    background:var(--maroon); color:var(--ivory);
+  }
+  body{ padding-bottom:4.2rem; }
+  @media (max-width:420px){
+    .floating-rsvp span{ display:none; }
+  }
+  footer .hashtag{ font-family:'Alice'; font-style:italic; font-size:1.3rem; color:var(--rose); margin-bottom:0.6rem;}
+  footer .small{ font-size:0.9rem; opacity:0.7; letter-spacing:0.05em; font-variant:small-caps; }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+  }
+
+  /* Tartan strip — an original check pattern in the site's own palette,
+     styled after the Johnston tartan's block proportions (blue/green blocks,
+     thin black double-pinstripe, single yellow accent line) */
+  .tartan-strip{
+    height:18px;
+    width:100%;
+    background-color:#3C7360;
+    background-image:
+      repeating-linear-gradient(90deg,
+        rgba(58,110,142,0.85) 0 60px,
+        transparent 60px 120px
+      ),
+      repeating-linear-gradient(90deg,
+        transparent 0 44px,
+        rgba(28,28,28,0.92) 44px 47px,
+        rgba(248,216,73,1) 47px 53px,
+        rgba(28,28,28,0.92) 53px 56px,
+        transparent 56px 100px,
+        rgba(248,216,73,0.9) 100px 103px,
+        rgba(28,28,28,0.55) 103px 105px,
+        transparent 105px 120px
+      ),
+      repeating-linear-gradient(0deg,
+        rgba(28,28,28,0.18) 0 1px, transparent 1px 5px
+      );
+    background-size: 120px 18px, 120px 18px, 100% 18px;
+  }
+</style>
+</head>
+<body>
+<div class="tartan-strip" aria-hidden="true"></div>
+
+<nav>
+  <a href="#whoswho">Who's Who</a>
+  <a href="#details">Details</a>
+  <a href="#schedule">Schedule</a>
+  <a href="#travel">Travel</a>
+  <a href="#rsvp">RSVP</a>
+  <a href="#faq">FAQs</a>
+</nav>
+
+<header class="hero">
+  <img class="botanical-corner hero-tl" src="images/botanical-corner.png" alt="" aria-hidden="true">
+  <img class="botanical-corner hero-tr" src="images/botanical-corner.png" alt="" aria-hidden="true">
+  <div class="hero-photo-frame">
+    <div class="hero-photo">
+      <!-- Replace with: <img src="hero-photo.jpg" alt="Andy and Emma"> -->
+      Your photo here
+    </div>
+  </div>
+  <h1 class="names">Emma<span class="amp">&amp;</span>Andy</h1>
+  <p class="date-line">Saturday, 2nd January 2027</p>
+  <p class="venue-line">St Mary's Church &amp; The Dog and Fox, Wimbledon Village</p>
+  <span class="scroll-cue">Scroll ↓</span>
+  <img class="botanical-corner hero-bl" src="images/botanical-corner.png" alt="" aria-hidden="true">
+  <img class="botanical-corner hero-br" src="images/botanical-corner.png" alt="" aria-hidden="true">
+</header>
+
+<div class="divider">
+  <svg viewBox="0 0 400 20" aria-hidden="true">
+    <defs>
+      <linearGradient id="tartanLine1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="64" y2="0" spreadMethod="repeat">
+                        <stop offset="0%" stop-color="#507E62"/>
+        <stop offset="19%" stop-color="#507E62"/>
+        <stop offset="22%" stop-color="#1C1C1C"/>
+        <stop offset="25%" stop-color="#6292C0"/>
+        <stop offset="34%" stop-color="#6292C0"/>
+        <stop offset="37%" stop-color="#F8D849"/>
+        <stop offset="44%" stop-color="#F8D849"/>
+        <stop offset="48%" stop-color="#507E62"/>
+        <stop offset="67%" stop-color="#507E62"/>
+        <stop offset="70%" stop-color="#1C1C1C"/>
+        <stop offset="73%" stop-color="#6292C0"/>
+        <stop offset="98%" stop-color="#6292C0"/>
+        <stop offset="100%" stop-color="#507E62"/>
+      </linearGradient>
+    </defs>
+    <path d="M0 10 C100 2, 300 18, 400 10" stroke="url(#tartanLine1)" stroke-width="2.2" fill="none"/>
+  </svg>
+</div>
+
+<section id="whoswho">
+  <img class="section-border left" src="images/border-left.png" alt="" aria-hidden="true">
+  <img class="section-border right" src="images/border-right.png" alt="" aria-hidden="true">
+  <div class="section-head">
+    <span class="eyebrow">Who's Who</span>
+    <h2>Meet the wedding party</h2>
+  </div>
+
+  <div class="whoswho-row">
+    <div class="person-card lead">
+      <div class="person-card-inner">
+        <div class="person-card-front">
+          <span class="person-name">Emma</span>
+          <div class="person-photo">Photo</div>
+          <span class="person-role">Bride</span>
+        </div>
+        <div class="person-card-back">
+          <p class="person-connection">Met Andy playing touch rugby</p>
+          <div class="person-stat strength"><span class="stat-label">Strength</span><span class="stat-value">Planned everything</span></div>
+          <div class="person-stat weakness"><span class="stat-label">Weakness</span><span class="stat-value">Colour-codes the spice rack</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="person-card lead">
+      <div class="person-card-inner">
+        <div class="person-card-front">
+          <span class="person-name">Andy</span>
+          <div class="person-photo">Photo</div>
+          <span class="person-role">Groom</span>
+        </div>
+        <div class="person-card-back">
+          <p class="person-connection">Met Emma playing touch rugby</p>
+          <div class="person-stat strength"><span class="stat-label">Strength</span><span class="stat-value">Never late</span></div>
+          <div class="person-stat weakness"><span class="stat-label">Weakness</span><span class="stat-value">Cries at everything</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="whoswho-row">
+    <div class="person-card">
+      <div class="person-card-inner">
+        <div class="person-card-front">
+          <span class="person-name">Blaise</span>
+          <div class="person-photo">Photo</div>
+          <span class="person-role">Bridesmaid</span>
+        </div>
+        <div class="person-card-back">
+          <p class="person-connection">[How you know them]</p>
+          <div class="person-stat strength"><span class="stat-label">Strength</span><span class="stat-value">Keeps everyone calm</span></div>
+          <div class="person-stat weakness"><span class="stat-label">Weakness</span><span class="stat-value">Ugly crier</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="person-card">
+      <div class="person-card-inner">
+        <div class="person-card-front">
+          <span class="person-name">Kate</span>
+          <div class="person-photo">Photo</div>
+          <span class="person-role">Bridesmaid</span>
+        </div>
+        <div class="person-card-back">
+          <p class="person-connection">[How you know them]</p>
+          <div class="person-stat strength"><span class="stat-label">Strength</span><span class="stat-value">World's best hype woman</span></div>
+          <div class="person-stat weakness"><span class="stat-label">Weakness</span><span class="stat-value">Always running late</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="person-card">
+      <div class="person-card-inner">
+        <div class="person-card-front">
+          <span class="person-name">Olly</span>
+          <div class="person-photo">Photo</div>
+          <span class="person-role">Best Man</span>
+        </div>
+        <div class="person-card-back">
+          <p class="person-connection">Andy's friend from school</p>
+          <div class="person-stat strength"><span class="stat-label">Strength</span><span class="stat-value">Legendary speech-writer</span></div>
+          <div class="person-stat weakness"><span class="stat-label">Weakness</span><span class="stat-value">Still owes Thomas £20</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="person-card">
+      <div class="person-card-inner">
+        <div class="person-card-front">
+          <span class="person-name">Rory</span>
+          <div class="person-photo">Photo</div>
+          <span class="person-role">Best Man</span>
+        </div>
+        <div class="person-card-back">
+          <p class="person-connection">Andy's friend from school</p>
+          <div class="person-stat strength"><span class="stat-label">Strength</span><span class="stat-value">Can fix anything</span></div>
+          <div class="person-stat weakness"><span class="stat-label">Weakness</span><span class="stat-value">Asleep by 10pm</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="whoswho-row">
+    <div class="person-card">
+      <div class="person-card-inner">
+        <div class="person-card-front">
+          <span class="person-name">Mary</span>
+          <div class="person-photo">Photo</div>
+          <span class="person-role">Bridesmaid</span>
+        </div>
+        <div class="person-card-back">
+          <p class="person-connection">[How you know them]</p>
+          <div class="person-stat strength"><span class="stat-label">Strength</span><span class="stat-value">Master of the group chat</span></div>
+          <div class="person-stat weakness"><span class="stat-label">Weakness</span><span class="stat-value">Chronic oversharer</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="person-card">
+      <div class="person-card-inner">
+        <div class="person-card-front">
+          <span class="person-name">Zoe</span>
+          <div class="person-photo">Photo</div>
+          <span class="person-role">Bridesmaid</span>
+        </div>
+        <div class="person-card-back">
+          <p class="person-connection">[How you know them]</p>
+          <div class="person-stat strength"><span class="stat-label">Strength</span><span class="stat-value">Never misses a birthday</span></div>
+          <div class="person-stat weakness"><span class="stat-label">Weakness</span><span class="stat-value">Terrible at directions</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="person-card">
+      <div class="person-card-inner">
+        <div class="person-card-front">
+          <span class="person-name">Ally</span>
+          <div class="person-photo">Photo</div>
+          <span class="person-role">Groomsman</span>
+        </div>
+        <div class="person-card-back">
+          <p class="person-connection">Andy's brother</p>
+          <div class="person-stat strength"><span class="stat-label">Strength</span><span class="stat-value">Unbeatable at pub quiz</span></div>
+          <div class="person-stat weakness"><span class="stat-label">Weakness</span><span class="stat-value">Can't hold his drink</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="person-card">
+      <div class="person-card-inner">
+        <div class="person-card-front">
+          <span class="person-name">Peter</span>
+          <div class="person-photo">Photo</div>
+          <span class="person-role">Groomsman</span>
+        </div>
+        <div class="person-card-back">
+          <p class="person-connection">Andy's brother</p>
+          <div class="person-stat strength"><span class="stat-label">Strength</span><span class="stat-value">Life of the party</span></div>
+          <div class="person-stat weakness"><span class="stat-label">Weakness</span><span class="stat-value">Loses his phone daily</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider">
+  <svg viewBox="0 0 400 20" aria-hidden="true">
+    <defs>
+      <linearGradient id="tartanLine4" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="64" y2="0" spreadMethod="repeat">
+        <stop offset="0%" stop-color="#507E62"/>
+        <stop offset="19%" stop-color="#507E62"/>
+        <stop offset="22%" stop-color="#1C1C1C"/>
+        <stop offset="25%" stop-color="#6292C0"/>
+        <stop offset="34%" stop-color="#6292C0"/>
+        <stop offset="37%" stop-color="#F8D849"/>
+        <stop offset="44%" stop-color="#F8D849"/>
+        <stop offset="48%" stop-color="#507E62"/>
+        <stop offset="67%" stop-color="#507E62"/>
+        <stop offset="70%" stop-color="#1C1C1C"/>
+        <stop offset="73%" stop-color="#6292C0"/>
+        <stop offset="98%" stop-color="#6292C0"/>
+        <stop offset="100%" stop-color="#507E62"/>
+      </linearGradient>
+    </defs>
+    <path d="M0 10 C100 2, 300 18, 400 10" stroke="url(#tartanLine4)" stroke-width="2.2" fill="none"/>
+  </svg>
+</div>
+
+<section id="details">
+  <img class="section-border left" src="images/border-left.png" alt="" aria-hidden="true">
+  <img class="section-border right" src="images/border-right.png" alt="" aria-hidden="true">
+  <div class="section-head">
+    <span class="eyebrow">The Day</span>
+    <h2>Ceremony &amp; Reception</h2>
+  </div>
+  <div class="details-grid">
+    <div class="detail-card">
+      <div class="venue-photo">
+        <!-- Replace with: <img src="church.jpg" alt="St Mary's Church"> -->
+        Photo of the church
+      </div>
+      <span class="time">12:30pm</span>
+      <h3>Ceremony</h3>
+      <p>St Mary's Church, Wimbledon, </p>
+      <p>30 St Mary's Rd, London SW19 7BP. </p>
+      <p> Please arrive by 12:15pm — the church has limited parking.</p>
+      <a class="map-link" href="https://maps.app.goo.gl/8e1seWWw761buxXc6">View on map →</a>
+    </div>
+    <div class="detail-card">
+      <div class="venue-photo">
+        <!-- Replace with: <img src="barn.jpg" alt="Hartfield Barn"> -->
+        Photo of the reception venue
+      </div>
+      <span class="time">3:30pm onwards</span>
+      <h3>Reception</h3>
+      <p>The Dog and Fox,</p>
+      <p>24 High St, London SW19 5EA </p>
+      <p>A 10 minute walk from the church. Wedding breakfast, speeches, and dancing into the evening.</p>
+      <a class="map-link" href="https://maps.app.goo.gl/ZwusATtnUnz5efhY8">View on map →</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider">
+  <svg viewBox="0 0 400 20" aria-hidden="true">
+    <defs>
+      <linearGradient id="tartanLine2" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="64" y2="0" spreadMethod="repeat">
+                        <stop offset="0%" stop-color="#507E62"/>
+        <stop offset="19%" stop-color="#507E62"/>
+        <stop offset="22%" stop-color="#1C1C1C"/>
+        <stop offset="25%" stop-color="#6292C0"/>
+        <stop offset="34%" stop-color="#6292C0"/>
+        <stop offset="37%" stop-color="#F8D849"/>
+        <stop offset="44%" stop-color="#F8D849"/>
+        <stop offset="48%" stop-color="#507E62"/>
+        <stop offset="67%" stop-color="#507E62"/>
+        <stop offset="70%" stop-color="#1C1C1C"/>
+        <stop offset="73%" stop-color="#6292C0"/>
+        <stop offset="98%" stop-color="#6292C0"/>
+        <stop offset="100%" stop-color="#507E62"/>
+      </linearGradient>
+    </defs>
+    <path d="M0 10 C100 18, 300 2, 400 10" stroke="url(#tartanLine2)" stroke-width="2.2" fill="none"/>
+  </svg>
+</div>
+
+<section id="schedule">
+  <img class="section-border left" src="images/border-left.png" alt="" aria-hidden="true">
+  <img class="section-border right" src="images/border-right.png" alt="" aria-hidden="true">
+  <div class="section-head">
+    <span class="eyebrow">Timings</span>
+    <h2>Order of the day</h2>
+  </div>
+  <div class="timeline">
+    <div class="t-item">
+      <span class="t-time">12:15pm</span>
+      <h4>Guests seated</h4>
+      <p>Please be seated in the church by 12:15pm.</p>
+    </div>
+    <div class="t-item">
+      <span class="t-time">12:30pm</span>
+      <h4>Ceremony</h4>
+      <p>A traditional service, around 45 minutes.</p>
+    </div>
+    <div class="t-item">
+      <span class="t-time">1:30pm</span>
+      <h4>Confetti &amp; photographs</h4>
+      <p>Outside the church.</p>
+    </div>
+    <div class="t-item">
+      <span class="t-time">1:45pm</span>
+      <h4>Drinks reception</h4>
+      <p>Welcome drinks and canapés.</p>
+    </div>
+    <div class="t-item">
+      <span class="t-time">3:30pm</span>
+      <h4>Wedding breakfast</h4>
+      <p>Speeches and After-Dinner drinks to follow</p>
+    </div>
+    <div class="t-item">
+      <span class="t-time">8:00pm</span>
+      <h4>Evening guests arrive</h4>
+      <p>First dance, followed by dancing until midnight.</p>
+    </div>
+    <div class="t-item">
+      <span class="t-time">12:00am</span>
+      <h4>Carriages at 12</h4>
+      <p>Taxis and transport home to be arranged for midnight.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider">
+  <svg viewBox="0 0 400 20" aria-hidden="true">
+    <defs>
+      <linearGradient id="tartanLine3" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="64" y2="0" spreadMethod="repeat">
+                        <stop offset="0%" stop-color="#507E62"/>
+        <stop offset="19%" stop-color="#507E62"/>
+        <stop offset="22%" stop-color="#1C1C1C"/>
+        <stop offset="25%" stop-color="#6292C0"/>
+        <stop offset="34%" stop-color="#6292C0"/>
+        <stop offset="37%" stop-color="#F8D849"/>
+        <stop offset="44%" stop-color="#F8D849"/>
+        <stop offset="48%" stop-color="#507E62"/>
+        <stop offset="67%" stop-color="#507E62"/>
+        <stop offset="70%" stop-color="#1C1C1C"/>
+        <stop offset="73%" stop-color="#6292C0"/>
+        <stop offset="98%" stop-color="#6292C0"/>
+        <stop offset="100%" stop-color="#507E62"/>
+      </linearGradient>
+    </defs>
+    <path d="M0 10 C100 2, 300 18, 400 10" stroke="url(#tartanLine3)" stroke-width="2.2" fill="none"/>
+  </svg>
+</div>
+
+<section id="travel">
+  <img class="section-border left" src="images/border-left.png" alt="" aria-hidden="true">
+  <img class="section-border right" src="images/border-right.png" alt="" aria-hidden="true">
+  <div class="section-head">
+    <span class="eyebrow">Getting There</span>
+    <h2>Travel &amp; Stay</h2>
+  </div>
+  <div class="map-block">
+    <div class="map-photo">
+      <!-- Replace with an embedded Google Maps directions iframe, e.g.:
+      <iframe src="https://www.google.com/maps/embed?pb=YOUR_EMBED_LINK" loading="lazy"></iframe>
+      Or a static screenshot: <img src="directions-map.jpg" alt="Map from St Mary's Church to Hartfield Barn"> -->
+      Map: St Mary's Church → The Dog and Fox
+    </div>
+    <p class="directions-note">St Mary's Church <span class="dot">•</span> 10 minute walk <span class="dot">•</span> The Dog and Fox</p>
+  </div>
+  <div class="travel-grid">
+    <div class="travel-item">
+      <h4>By Train</h4>
+      <p>Nearest station is Wimbledon (mainline from London Waterloo). The 93, 493 and 200 buses all go up the hill to The Village.</p>
+    </div>
+    <div class="travel-item">
+      <h4>By Tube</h4>
+      <p>Coming from central London, get the District Line to Wimbledon or the Northern Line to South Wimbledon. Use the 93 or 200 buses to get up the hill to The Village.</p>
+    </div>
+    <div class="travel-item">
+      <h4>By Car</h4>
+      <p>Church parking is very limited, so where possible please park at your accommodation.</p>
+    </div>
+  </div>
+
+  <div class="travel-item" style="margin-top:2.4rem;">
+    <h4>Where to stay</h4>
+    <p>We've held a room block at The Dog and Fox — if you would like to stay at the venue please get in touch with us first. A few other nearby options are below.</p>
+  </div>
+  <div class="stay-featured">
+    <div class="stay-featured-info">
+      <span class="distance">Closest · the reception venue</span>
+      <h5>The Dog and Dox</h5>
+    </div>
+    <a href="https://www.booking.com/hotel/gb/dog-and-fox.en-gb.html?aid=311076&label=dog-and-fox-aW2r4G2D8HOPzIqncs%2ApVgS541114573919%3Apl%3Ata%3Ap1%3Ap2%3Aac%3Aap%3Aneg%3Afi%3Atiaud-2382347442888%3Akwd-915642813517%3Alp9045908%3Ali%3Adec%3Adm%3Appccp%3DUmFuZG9tSVYkc2RlIyh9YVujEjbMrKBVEQO8hCDrg-c&sid=11dbd8b55de2a365e36956da9d34c29c&dest_id=-2601889&dest_type=city&dist=0&group_adults=2&group_children=0&hapos=1&hpos=1&no_rooms=1&req_adults=2&req_children=0&room1=A%2CA&sb_price_type=total&sr_order=popularity&srepoch=1785419602&srpvid=2cf761a67b1704b6&type=total&ucfs=1&" target="_blank" rel="noopener">Book →</a>
+  </div>
+  <div class="stay-grid">
+    <div class="stay-card">
+      <span class="distance">21 min walk from the venue</span>
+      <h5>Premier Inn London Wimbledon (Broadway)</h5>
+      <a href="https://www.premierinn.com/gb/en/hotels/england/greater-london/london/london-wimbledon-broadway.html?cid=KNC_G_Hotel:UKC_User:UKC_Lang:EN_Cat:BRD-DestinationT1|LondonZone2-3&adgroupID=175429968231&keyword=premier%20inn%20wimbledon&matchtype=e&gad_source=1&gad_campaignid=22055908784&gclid=CjwKCAjw7KvTBhA6EiwAWnutYdnZz0IaUuNQKBbDCn-Z4fEjcVYI4IZLYVQeQ3Ne3r2p2-TSFqnspRoCFkgQAvD_BwE&BRAND=PI" target="_blank" rel="noopener">Book →</a>
+    </div>
+    <div class="stay-card">
+      <span class="distance">16 min drive from the venue</span>
+      <h5>Premier Inn London Wimbledon (South)</h5>
+      <a href="https://www.premierinn.com/gb/en/hotels/england/greater-london/london/london-wimbledon-south.html?cid=KNC_G_Hotel:UKC_User:UKC_Lang:EN_Cat:BRD-DestinationT1|LondonZone2-3&adgroupID=175429968231&keyword=premier%20inn%20wimbledon&matchtype=e&gad_source=1&gad_campaignid=22055908784&gclid=CjwKCAjw7KvTBhA6EiwAWnutYdnZz0IaUuNQKBbDCn-Z4fEjcVYI4IZLYVQeQ3Ne3r2p2-TSFqnspRoCFkgQAvD_BwE&BRAND=PI" target="_blank" rel="noopener">Book →</a>
+    </div>
+    <div class="stay-card">
+      <span class="distance">12 min walk from the venue</span>
+      <h5>Hotel du Vin Cannizaro House</h5>
+      <a href="https://www.booking.com/hotel/gb/thistlecannizaro.en-gb.html?aid=311076&label=dog-and-fox-aW2r4G2D8HOPzIqncs%2ApVgS541114573919%3Apl%3Ata%3Ap1%3Ap2%3Aac%3Aap%3Aneg%3Afi%3Atiaud-2382347442888%3Akwd-915642813517%3Alp9045908%3Ali%3Adec%3Adm%3Appccp%3DUmFuZG9tSVYkc2RlIyh9YVujEjbMrKBVEQO8hCDrg-c&sid=11dbd8b55de2a365e36956da9d34c29c&dest_id=5058&dest_type=district&dist=0&group_adults=2&group_children=0&hapos=3&hpos=3&no_rooms=1&req_adults=2&req_children=0&room1=A%2CA&sb_price_type=total&sr_order=popularity&srepoch=1785420035&srpvid=4c9e6231239c0591&type=total&ucfs=1&" target="_blank" rel="noopener">Book →</a>
+    </div>
+    <div class="stay-card">
+      <span class="distance">3 min walk from the venue</span>
+      <h5>Rose and Crown Hotel</h5>
+      <a href="https://www.booking.com/hotel/gb/rose-and-crown.en-gb.html?aid=311076&label=dog-and-fox-aW2r4G2D8HOPzIqncs%2ApVgS541114573919%3Apl%3Ata%3Ap1%3Ap2%3Aac%3Aap%3Aneg%3Afi%3Atiaud-2382347442888%3Akwd-915642813517%3Alp9045908%3Ali%3Adec%3Adm%3Appccp%3DUmFuZG9tSVYkc2RlIyh9YVujEjbMrKBVEQO8hCDrg-c&sid=11dbd8b55de2a365e36956da9d34c29c&dest_id=5058&dest_type=district&dist=0&group_adults=2&group_children=0&hapos=4&hpos=4&no_rooms=1&req_adults=2&req_children=0&room1=A%2CA&sb_price_type=total&sr_order=popularity&srepoch=1785420152&srpvid=4c9e6231239c0591&type=total&ucfs=1&" target="_blank" rel="noopener">Book →</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider">
+  <svg viewBox="0 0 400 20" aria-hidden="true">
+    <defs>
+      <linearGradient id="tartanLine5" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="64" y2="0" spreadMethod="repeat">
+        <stop offset="0%" stop-color="#507E62"/>
+        <stop offset="19%" stop-color="#507E62"/>
+        <stop offset="22%" stop-color="#1C1C1C"/>
+        <stop offset="25%" stop-color="#6292C0"/>
+        <stop offset="34%" stop-color="#6292C0"/>
+        <stop offset="37%" stop-color="#F8D849"/>
+        <stop offset="44%" stop-color="#F8D849"/>
+        <stop offset="48%" stop-color="#507E62"/>
+        <stop offset="67%" stop-color="#507E62"/>
+        <stop offset="70%" stop-color="#1C1C1C"/>
+        <stop offset="73%" stop-color="#6292C0"/>
+        <stop offset="98%" stop-color="#6292C0"/>
+        <stop offset="100%" stop-color="#507E62"/>
+      </linearGradient>
+    </defs>
+    <path d="M0 10 C100 2, 300 18, 400 10" stroke="url(#tartanLine5)" stroke-width="2.2" fill="none"/>
+  </svg>
+</div>
+
+<section id="rsvp">
+  <img class="section-border left" src="images/border-left.png" alt="" aria-hidden="true">
+  <img class="section-border right" src="images/border-right.png" alt="" aria-hidden="true">
+  <div class="rsvp-box">
+    <h2>RSVP</h2>
+    <p>Let us know if you'll be joining us. Dinner choices will be sent to the email you provide here.</p>
+    <a class="rsvp-btn" href="#" target="_blank" rel="noopener">Complete RSVP form</a>
+    <p class="rsvp-deadline">Kindly respond by 1st October 2026</p>
+  </div>
+</section>
+
+<div class="divider">
+  <svg viewBox="0 0 400 20" aria-hidden="true">
+    <defs>
+      <linearGradient id="tartanLine6" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="64" y2="0" spreadMethod="repeat">
+        <stop offset="0%" stop-color="#507E62"/>
+        <stop offset="19%" stop-color="#507E62"/>
+        <stop offset="22%" stop-color="#1C1C1C"/>
+        <stop offset="25%" stop-color="#6292C0"/>
+        <stop offset="34%" stop-color="#6292C0"/>
+        <stop offset="37%" stop-color="#F8D849"/>
+        <stop offset="44%" stop-color="#F8D849"/>
+        <stop offset="48%" stop-color="#507E62"/>
+        <stop offset="67%" stop-color="#507E62"/>
+        <stop offset="70%" stop-color="#1C1C1C"/>
+        <stop offset="73%" stop-color="#6292C0"/>
+        <stop offset="98%" stop-color="#6292C0"/>
+        <stop offset="100%" stop-color="#507E62"/>
+      </linearGradient>
+    </defs>
+    <path d="M0 10 C100 2, 300 18, 400 10" stroke="url(#tartanLine6)" stroke-width="2.2" fill="none"/>
+  </svg>
+</div>
+
+<section id="faq">
+  <img class="section-border left" src="images/border-left.png" alt="" aria-hidden="true">
+  <img class="section-border right" src="images/border-right.png" alt="" aria-hidden="true">
+  <div class="section-head">
+    <span class="eyebrow">Good to Know</span>
+    <h2>FAQs</h2>
+  </div>
+  <details>
+    <summary>What's the dress code?</summary>
+    <p>Smart/formal attire. Lounge suits and dresses. There is a short walk between the ceremony and reception so a jacket and umbrella might not be a bad idea.</p>
+  </details>
+  <details>
+    <summary>Are children welcome?</summary>
+    <p>We love your little ones, but we've decided to keep our day adults-only, with the exception of immediate family. Thank you for understanding.</p>
+  </details>
+  <details>
+    <summary>Can I bring a plus-one?</summary>
+    <p>Only where noted on your invitation. If you're unsure, just drop us a message.</p>
+  </details>
+  <details>
+    <summary>Is the venue accessible?</summary>
+    <p>Yes — both the church and barn have step-free access and accessible toilets. Please let us know of any specific requirements on your RSVP.</p>
+  </details>
+  <details>
+    <summary>What's to eat?</summary>
+    <p>As long as you've RSVP'd, you'll receive a menu to choose from nearer the time. A vegetarian option will be incldued and there will be space to flag any dietary requirements.</p>
+  </details>
+  <details>
+    <summary>Gifts?</summary>
+    <p>Your presence is truly the only present we need. If you'd like to give us a gift, we would appreciate a voucher for John Lewis which we can use in the future.</p>
+  </details>
+</section>
+
+<footer>
+  <img class="botanical-corner footer-bl" src="images/botanical-corner.png" alt="" aria-hidden="true">
+  <img class="botanical-corner footer-br" src="images/botanical-corner.png" alt="" aria-hidden="true">
+  <p class="small">With love, Emma &amp; Andy — see you on the day</p>
+</footer>
+
+<div class="tartan-strip" aria-hidden="true"></div>
+
+
+<div class="floating-rsvp">
+  <span>Kindly RSVP by 1st October 2026</span>
+  <a href="#rsvp">RSVP →</a>
+</div>
+
+</body>
+</html>
